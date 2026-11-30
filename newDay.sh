@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-year="2025"
+year="2026"
 
 set -euo pipefail
 
@@ -73,7 +73,7 @@ function createInputFile() {
   fi
   echo "Creating input file"
   mkdir -p "$(dirname "$f")"
-  "${curlCommand[@]}" "https://adventofcode.com/${year}/day/{$day}/input" -o "$f"
+  "${curlCommand[@]}" "https://adventofcode.com/${year}/day/${day}/input" -o "$f"
 }
 
 function createTestInputFile() {
@@ -87,7 +87,7 @@ function createTaskFile() {
   echo "Creating task file"
 
   f="src/main/kotlin/de/earley/adventofcode${year}/day${day}/task.md"
-  "${curlCommand[@]}" "https://adventofcode.com/${year}/day/{$day}" |
+  "${curlCommand[@]}" "https://adventofcode.com/${year}/day/${day}" |
     pup --pre '.day-desc' |
     pandoc --from=html --to=gfm >"$f"
 }
