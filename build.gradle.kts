@@ -31,7 +31,7 @@ tasks.test {
 
 kotlin {
 	jvmToolchain {
-		languageVersion.set(JavaLanguageVersion.of("25"))
+		languageVersion.set(JavaLanguageVersion.of("27"))
 	}
 
 	compilerOptions {
