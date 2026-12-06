@@ -44,6 +44,8 @@ fun Point.isNeighbourOrSameOf(other: Point, diagonal: Boolean = false): Boolean 
 fun Point.manhattanDistanceTo(to: Point): Int = abs(x - to.x) + abs(y - to.y)
 fun Point.manhattanLength(): Int = abs(x) + abs(y)
 
+fun Point.toLong() : LongPoint = LongPoint(x.toLong(), y.toLong())
+
 data class LongPoint(val x: Long, val y: Long) {
 	operator fun plus(other: Point): LongPoint =
 		LongPoint(x + other.x, y + other.y)
@@ -52,4 +54,5 @@ data class LongPoint(val x: Long, val y: Long) {
 	operator fun times(n: Long): LongPoint = LongPoint(x * n, y * n)
 	operator fun plus(other: LongPoint): LongPoint = LongPoint(x + other.x, y + other.y)
 	operator fun plus(n: Long): LongPoint = LongPoint(x + n, y + n)
+	operator fun minus(other: LongPoint): LongPoint = LongPoint(x - other.x, y - other.y)
 }
