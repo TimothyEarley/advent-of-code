@@ -15,11 +15,15 @@ import com.microsoft.z3.Sort
 import java.math.BigDecimal
 
 context(ctx: Context)
-operator fun <R : ArithSort> ArithExpr<R>.times(other: Expr<out R>): Expr<R> =
+operator fun <R : ArithSort> ArithExpr<R>.times(other: Expr<out R>): ArithExpr<R> =
 	ctx.mkMul(this, other)
 
 context(ctx: Context)
-operator fun <R : ArithSort> ArithExpr<R>.plus(other: Expr<out R>): Expr<R> =
+operator fun <R : ArithSort> ArithExpr<R>.div(other: Expr<out R>): ArithExpr<R> =
+	ctx.mkDiv(this, other)
+
+context(ctx: Context)
+operator fun <R : ArithSort> ArithExpr<R>.plus(other: Expr<out R>): ArithExpr<R> =
 	ctx.mkAdd(this, other)
 
 context(ctx: Context)

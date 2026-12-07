@@ -6,7 +6,7 @@ data class Point(val x: Int, val y: Int) {
 	companion object {
 		// x,y
 		fun parse(s: String): Point = s.split(",", limit = 2).let { (x, y) ->
-            Point(x.toInt(), y.toInt())
+            Point(x.trim().toInt(), y.trim().toInt())
 		}
 
 		fun cardinals(): Sequence<Point> = sequenceOf(
