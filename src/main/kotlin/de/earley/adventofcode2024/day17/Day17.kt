@@ -25,7 +25,7 @@ object Day17 : BaseSolution<Day17.Input, String, Long>() {
 	private const val BIT_SIZE = 64
 
 	override fun parseInput(input: Sequence<String>): Input =
-		input.toList().split { it.isBlank() }.let { (regs, program) ->
+		input.toList().split { it.isBlank() }.let { [regs, program] ->
 			val a = regs[0].substringAfter("Register A: ").toLong()
 			val b = regs[1].substringAfter("Register B: ").toLong()
 			val c = regs[2].substringAfter("Register C: ").toLong()

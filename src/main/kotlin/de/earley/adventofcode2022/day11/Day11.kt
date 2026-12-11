@@ -16,11 +16,11 @@ object Day11 : BaseSolution<List<Day11.Monkey>, Int, Long>() {
 		.split { it.isBlank() }
 		.mapIndexed { index, monkeyDescription ->
 			assert(monkeyDescription.size == 6)
-			val (id, startString, op, test, ifTrue, ifFalse) = monkeyDescription
+			val [id, startString, op, test, ifTrue, ifFalse] = monkeyDescription
 			assert(id == "Monkey $index:") { "id was $id should be $index" }
 
 			val opFunction: (Worry) -> Worry =
-				op.substringAfter(" Operation: new =").split(" ").filterNot { it.isBlank() }.let { (left, type, right) ->
+				op.substringAfter(" Operation: new =").split(" ").filterNot { it.isBlank() }.let { [left, type, right] ->
 					val typeF: Worry.(Worry) -> Worry = when (type) {
 						"+" -> Long::plus
 						"*" -> Long::times

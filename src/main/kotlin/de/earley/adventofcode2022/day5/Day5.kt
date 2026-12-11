@@ -9,7 +9,7 @@ typealias Stack = List<Char>
 
 object Day5 : BaseSolution<Day5.State, String, String>() {
 
-	override fun parseInput(input: Sequence<String>): State = input.toList().split(String::isBlank).let { (conf, ins) ->
+	override fun parseInput(input: Sequence<String>): State = input.toList().split(String::isBlank).let { [conf, ins] ->
 		val cols = conf.last().split(" ").last { it.isNotBlank() }.toInt()
 
 		val config = Array<MutableList<Char>>(cols) { mutableListOf() }
@@ -24,7 +24,7 @@ object Day5 : BaseSolution<Day5.State, String, String>() {
 			Config(config.toList()),
 			ins.map {
 				val r = Regex("move (\\d+) from (\\d+) to (\\d+)")
-				val (count, from, to) = r.matchEntire(it)!!.destructured
+				val [count, from, to] = r.matchEntire(it)!!.destructured
 				Instruction(count.toInt(), from.toInt(), to.toInt())
 			}
 		)

@@ -12,7 +12,7 @@ object Day3 : BaseSolution<List<Day3.Instruction>, Long, Long>() {
 		regex.findAll(line).mapToList { match ->
 			when (val f = match.value.substringBefore('(')) {
 				"mul" -> {
-					val (x, y) = match.destructured
+					val [x, y] = match.destructured
 					Mul(x.toInt(), y.toInt())
 				}
 

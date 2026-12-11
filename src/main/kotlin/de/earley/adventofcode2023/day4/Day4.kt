@@ -9,7 +9,7 @@ object Day4 : BaseSolution<List<Day4.ScratchCard>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<ScratchCard> = input.mapIndexed { index, s ->
 		val s2 = s.split(":")[1]
-		val (winning, have) = s2.split("|", limit = 2)
+		val [winning, have] = s2.split("|", limit = 2)
 		ScratchCard(
 			winning.split(" ").map { it.trim() }.filter { it.isNotBlank() }.map { it.toInt() },
 			have.split(" ").map { it.trim() }.filter { it.isNotBlank() }.map { it.toInt() },

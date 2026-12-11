@@ -5,7 +5,7 @@ import kotlin.math.abs
 data class Point(val x: Int, val y: Int) {
 	companion object {
 		// x,y
-		fun parse(s: String): Point = s.split(",", limit = 2).let { (x, y) ->
+		fun parse(s: String): Point = s.split(",", limit = 2).let { [x, y] ->
             Point(x.trim().toInt(), y.trim().toInt())
 		}
 

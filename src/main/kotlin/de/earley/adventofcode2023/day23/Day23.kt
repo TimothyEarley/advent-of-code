@@ -69,7 +69,7 @@ object Day23 : BaseSolution<Grid<Day23.Tile>, Long, Long>() {
 				if (next == null) null else toNextJunction(next, current, distance + 1)
 			}
 
-		nodes.forEach { (p, node) ->
+		nodes.forEach { [p, node] ->
 			// travel along the paths to next junction
 			p.pathNeighbours(this, slopes)
 				.mapNotNull { toNextJunction(it, p, 1) }

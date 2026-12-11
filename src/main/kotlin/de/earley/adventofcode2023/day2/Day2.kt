@@ -11,7 +11,7 @@ object Day2 : BaseSolution<List<Day2.Game>, Int, Int>() {
 		val pulls = line.removePrefix("Game ${i + 1}: ")
 		val reveals = pulls.split(";").map { pull ->
 			pull.trim().split(",").fold(Reveal.zero) { acc, it ->
-				val (count, colour) = it.trim().split(" ", limit = 2)
+				val [count, colour] = it.trim().split(" ", limit = 2)
 				when (colour) {
 					"red" -> acc.copy(red = acc.red + count.toInt())
 					"green" -> acc.copy(green = acc.green + count.toInt())

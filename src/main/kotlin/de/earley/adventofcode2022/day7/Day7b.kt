@@ -21,7 +21,7 @@ object Day7b : BaseSolution<List<Day7b.CommandExec>, Int, Int>() {
 			val output = lines.drop(1).map {
 				when {
 					it.startsWith("dir") -> Dir(it.substring(4))
-					else -> it.split(" ").let { (size, name) ->
+					else -> it.split(" ").let { [size, name] ->
 						FileListing(size.toInt(), name)
 					}
 				}

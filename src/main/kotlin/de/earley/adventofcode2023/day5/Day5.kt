@@ -16,7 +16,7 @@ object Day5 : BaseSolution<Day5.Almanac, Long, Long>() {
 		val maps = list.drop(2).split { it.isBlank() }
 		val conversionMaps = maps.map {
 			it.drop(1).map { line ->
-				val (dest, src, range) = line.trim().split(" ", limit = 3)
+				val [dest, src, range] = line.trim().split(" ", limit = 3)
 				ConversionEntry(dest.toLong(), src.toLong(), range.toInt())
 			}
 		}
@@ -46,7 +46,7 @@ object Day5 : BaseSolution<Day5.Almanac, Long, Long>() {
 	}
 
 	override fun partTwo(data: Almanac): Long = data.seeds.chunked(2)
-		.map { (start, length) -> start ..< start + length }
+		.map { [start, length] -> start ..< start + length }
 		.lookupNext(data.maps)
 		.minOf { it.first }
 

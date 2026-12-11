@@ -11,7 +11,7 @@ data class Segment(val start: Point, val end: Point)
 object Day5 : BaseSolution<List<Segment>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<Segment> = input.map {
-		val (from, to) = it.split(" -> ", limit = 2)
+		val [from, to] = it.split(" -> ", limit = 2)
 		Segment(Point.parse(from), Point.parse(to))
 	}.toList()
 

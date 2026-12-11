@@ -11,13 +11,13 @@ private typealias Workflow = List<Day19.Rule>
 object Day19 : BaseSolution<Pair<WorkflowMap, List<Day19.Part>>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): Pair<WorkflowMap, List<Part>> =
-		input.toList().split { it.isBlank() }.let { (rules, parts) ->
+		input.toList().split { it.isBlank() }.let { [rules, parts] ->
 			rules.associate { rule ->
-				val (key, rest) = rule.split("{")
+				val [key, rest] = rule.split("{")
 				val ruleEntries: List<Rule> = rest.removeSuffix("}").split(",")
 					.map {
 						if (it.contains(':')) {
-							val (c, v, d) = it.split('<', '>', ':')
+							val [c, v, d] = it.split('<', '>', ':')
 							CheckRule(
 								c.single(),
 								if (it.contains('>')) Op.Greater else Op.Less,
@@ -31,7 +31,7 @@ object Day19 : BaseSolution<Pair<WorkflowMap, List<Day19.Part>>, Long, Long>() {
 				key to ruleEntries
 			} to
 				parts.map { part ->
-					val (x, m, a, s) = part.removePrefix("{").removeSuffix("}").split(",")
+					val [x, m, a, s] = part.removePrefix("{").removeSuffix("}").split(",")
 						.map { it.split("=")[1].toInt() }
 					Part(x, m, a, s)
 				}

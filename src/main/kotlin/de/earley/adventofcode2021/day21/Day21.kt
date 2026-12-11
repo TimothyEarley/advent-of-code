@@ -7,7 +7,7 @@ fun main() = Day21.start()
 
 object Day21 : BaseSolution<State, Long, Long>() {
 
-	override fun parseInput(input: Sequence<String>): State = input.toList().let { (one, two) ->
+	override fun parseInput(input: Sequence<String>): State = input.toList().let { [one, two] ->
 		State(
 			Player.Player1,
 			one.removePrefix("Player 1 starting position: ").toInt(),

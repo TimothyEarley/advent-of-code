@@ -28,11 +28,11 @@ object Day24 : BaseSolution<Day24.Input, Long, String>() {
 	}
 
 	override fun parseInput(input: Sequence<String>): Input =
-		input.toList().split { it.isBlank() }.let { (initial, gates) ->
+		input.toList().split { it.isBlank() }.let { [initial, gates] ->
 			Input(initial = initial.associate {
-				it.split(": ").let { (name, value) -> name to (value == "1") }
+				it.split(": ").let { [name, value] -> name to (value == "1") }
 			}, gates = gates.map {
-				it.split(" ").let { (a, op, b, _, out) ->
+				it.split(" ").let { [a, op, b, _, out] ->
 					Gate(
 						setOf(a, b), op = when (op) {
 							"AND" -> Op.AND
@@ -101,7 +101,7 @@ object Day24 : BaseSolution<Day24.Input, Long, String>() {
 
 			val outputGate = gates.find { it.out == zi } ?:
 				error("Could not find output gate for $zi")
-			val (a, b) = gates.filter { it.out in outputGate.inputs }.also {
+			val [a, b] = gates.filter { it.out in outputGate.inputs }.also {
 				if (it.size != 2)
 					error("Inputs for output gate not found!")
 			}

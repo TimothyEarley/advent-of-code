@@ -11,7 +11,7 @@ fun main() = Day20.start()
 
 object Day20 : BaseSolution<Input, Int, Int>() {
 
-	override fun parseInput(input: Sequence<String>): Input = input.toList().split { it.isBlank() }.let { (rep, grid) ->
+	override fun parseInput(input: Sequence<String>): Input = input.toList().split { it.isBlank() }.let { [rep, grid] ->
 		Input(
 			rep.single(),
 			Image(grid.toGrid { it }, '.')

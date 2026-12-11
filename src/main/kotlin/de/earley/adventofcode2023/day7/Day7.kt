@@ -10,7 +10,7 @@ private typealias Card = Int
 object Day7 : BaseSolution<List<Day7.Hand>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): List<Hand> = input.mapToList { line ->
-		val (cards, bid) = line.split(" ", limit = 2)
+		val [cards, bid] = line.split(" ", limit = 2)
 
 		Hand(
 			cards.map {

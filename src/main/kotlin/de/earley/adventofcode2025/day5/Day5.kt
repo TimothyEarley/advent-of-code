@@ -13,9 +13,9 @@ object Day5 : BaseSolution<Day5.Inventory, Long, Long>() {
 		val ids: List<Long>
 	)
 
-	override fun parseInput(input: Sequence<String>): Inventory = input.toList().split { it.isBlank() }.let { (ranges, ids) ->
+	override fun parseInput(input: Sequence<String>): Inventory = input.toList().split { it.isBlank() }.let { [ranges, ids] ->
 		Inventory(
-			ranges.map { it.split("-").map(String::toLong).let { (l, r) -> LongRange(l, r) } },
+			ranges.map { it.split("-").map(String::toLong).let { [l, r] -> LongRange(l, r) } },
 			ids.map { it.toLong() }
 		)
 

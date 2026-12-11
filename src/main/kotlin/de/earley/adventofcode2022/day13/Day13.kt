@@ -20,7 +20,7 @@ object Day13 : BaseSolution<List<Pair<Day13.Packet, Day13.Packet>>, Int, Int>() 
 	override fun parseInput(input: Sequence<String>): List<Pair<Packet, Packet>> = input
 		.toList()
 		.split { it.isBlank() }
-		.map { (left, right) ->
+		.map { [left, right] ->
 			left.parsePacket() to right.parsePacket()
 		}
 

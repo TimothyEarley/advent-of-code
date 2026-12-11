@@ -14,7 +14,7 @@ object Day2 : BaseSolution<List<Day2.Command>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<Command> = input
 		.map {
-			val (d, a) = it.split(' ', limit = 2)
+			val [d, a] = it.split(' ', limit = 2)
 			val dir = when (d) {
 				"forward" -> Direction.FORWARD
 				"up" -> Direction.UP

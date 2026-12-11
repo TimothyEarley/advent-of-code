@@ -8,19 +8,19 @@ fun main() = Day24.start()
 object Day24 : BaseSolution<List<Instruction>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): List<Instruction> = input.mapToList {
-		val (cmd, args) = it.split(' ', limit = 2)
+		val [cmd, args] = it.split(' ', limit = 2)
 		when (cmd) {
 			"inp" -> InpInstruction(Variable(args))
-			"add" -> args.parseArgs().let { (a, b) -> AddInstruction(a, b) }
-			"mul" -> args.parseArgs().let { (a, b) -> MulInstruction(a, b) }
-			"div" -> args.parseArgs().let { (a, b) -> DivInstruction(a, b) }
-			"mod" -> args.parseArgs().let { (a, b) -> ModInstruction(a, b) }
-			"eql" -> args.parseArgs().let { (a, b) -> EqlInstruction(a, b) }
+			"add" -> args.parseArgs().let { [a, b] -> AddInstruction(a, b) }
+			"mul" -> args.parseArgs().let { [a, b] -> MulInstruction(a, b) }
+			"div" -> args.parseArgs().let { [a, b] -> DivInstruction(a, b) }
+			"mod" -> args.parseArgs().let { [a, b] -> ModInstruction(a, b) }
+			"eql" -> args.parseArgs().let { [a, b] -> EqlInstruction(a, b) }
 			else -> error("Unknown command $cmd")
 		}
 	}
 
-	private fun String.parseArgs(): Pair<Variable, Argument> = split(' ', limit = 2).let { (a, b) ->
+	private fun String.parseArgs(): Pair<Variable, Argument> = split(' ', limit = 2).let { [a, b] ->
 		when (val n = b.toIntOrNull()) {
 			null -> Variable(a) to Variable(b)
 			else -> Variable(a) to Number(n)

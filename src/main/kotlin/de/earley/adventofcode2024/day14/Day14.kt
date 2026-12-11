@@ -16,10 +16,10 @@ class Day14(val width: Int, val height: Int) : BaseSolution<List<Day14.Robot>, L
 	)
 
 	override fun parseInput(input: Sequence<String>): List<Robot> = input.mapToList { line ->
-		line.split(" ", limit = 2).let { (p, v) ->
+		line.split(" ", limit = 2).let { [p, v] ->
 			Robot(
-				pos = p.substringAfter('=').split(',').map(String::toInt).let { (x, y) -> Point(x, y) },
-				vel = v.substringAfter('=').split(',').map(String::toInt).let { (x, y) -> Point(x, y) }
+				pos = p.substringAfter('=').split(',').map(String::toInt).let { [x, y] -> Point(x, y) },
+				vel = v.substringAfter('=').split(',').map(String::toInt).let { [x, y] -> Point(x, y) }
 			)
 		}
 	}

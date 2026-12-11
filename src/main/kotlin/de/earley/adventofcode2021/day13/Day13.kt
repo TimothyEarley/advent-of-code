@@ -9,12 +9,12 @@ fun main() = Day13.start()
 object Day13 : BaseSolution<Manual, Int, String>() {
 
 	override fun parseInput(input: Sequence<String>): Manual {
-		val (dots, instructions) = input.toList().split { it.isBlank() }
+		val [dots, instructions] = input.toList().split { it.isBlank() }
 
 		return Manual(
 			dots.map(Point.Companion::parse).toSet(),
 			instructions.map {
-				val (xy, amount) = it.substringAfter("fold along ").split("=", limit = 2)
+				val [xy, amount] = it.substringAfter("fold along ").split("=", limit = 2)
 				if (xy == "x") {
 					Vertical(amount.toInt())
 				} else {

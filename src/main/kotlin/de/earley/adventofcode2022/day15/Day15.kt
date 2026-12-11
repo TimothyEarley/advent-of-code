@@ -13,7 +13,7 @@ class Day15(private val maxRange: Int) : BaseSolution<List<Day15.BeaconInfo>, In
 
 	private val regex = "Sensor at x=(-?\\d+), y=(-?\\d+): closest beacon is at x=(-?\\d+), y=(-?\\d+)".toRegex()
 	override fun parseInput(input: Sequence<String>): List<BeaconInfo> = input.mapToList {
-		val (bx, by, dx, dy) = regex.matchEntire(it)?.destructured ?: error(it)
+		val [bx, by, dx, dy] = regex.matchEntire(it)?.destructured ?: error(it)
 		BeaconInfo(Point(bx.toInt(), by.toInt()), Point(dx.toInt(), dy.toInt()))
 	}
 

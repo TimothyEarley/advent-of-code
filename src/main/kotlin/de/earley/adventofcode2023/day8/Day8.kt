@@ -16,8 +16,8 @@ object Day8 : BaseSolution<Day8.Data, Int, Long>() {
 			}
 		}
 		val map = list.drop(2).associate { line ->
-			val (from, to) = line.split(" = ", limit = 2)
-			val (l, r) = to.removePrefix("(").removeSuffix(")").split(", ")
+			val [from, to] = line.split(" = ", limit = 2)
+			val [l, r] = to.removePrefix("(").removeSuffix(")").split(", ")
 			from to (l to r)
 		}
 		Data(ins, map)

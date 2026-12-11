@@ -13,8 +13,8 @@ private typealias Name = Char
 object Day22 : BaseSolution<List<Day22.Brick>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<Brick> = input.withIndex()
-		.mapToList { (i, s) ->
-			val (a, b) = s.split("~")
+		.mapToList { [i, s] ->
+			val [a, b] = s.split("~")
 			Brick(i, Point3.parse(a), Point3.parse(b))
 		}
 

@@ -8,7 +8,7 @@ fun main() = Day7.start()
 object Day7 : BaseSolution<List<Day7.Equation>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): List<Equation> = input.mapToList {
-		it.split(": ", limit = 2).let { (result, args) ->
+		it.split(": ", limit = 2).let { [result, args] ->
 			Equation(result.toLong(), args.split(" ").map(String::toLong))
 		}
 	}

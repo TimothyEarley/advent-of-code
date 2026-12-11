@@ -15,7 +15,7 @@ object Day19 : BaseSolution<Day19.Input, Long, Long>() {
 	)
 
 	override fun parseInput(input: Sequence<String>): Input =
-		input.toList().split { it.isBlank() }.let { (available, desired) ->
+		input.toList().split { it.isBlank() }.let { [available, desired] ->
 			Input(
 				available.single().split(", "),
 				desired

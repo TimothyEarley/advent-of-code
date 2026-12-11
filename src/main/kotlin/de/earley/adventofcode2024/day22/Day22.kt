@@ -18,7 +18,7 @@ object Day22 : BaseSolution<List<Int>, Long, Int>() {
 			next(acc)
 		}.map {
 			price(it)
-		}.windowed(5) { (a, b, c, d, e) ->
+		}.windowed(5) { [a, b, c, d, e] ->
 			e to (FourDiffs(b - a, c - b, d - c, e - d))
 		}
 	}.let { diffLists ->

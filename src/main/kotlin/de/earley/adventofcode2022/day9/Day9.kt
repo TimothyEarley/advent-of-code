@@ -12,7 +12,7 @@ fun main() = Day9.start()
 object Day9 : BaseSolution<List<Day9.Motion>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<Motion> = input.mapToList {
-		val (d, s) = it.split(" ")
+		val [d, s] = it.split(" ")
 		Motion(Direction.parseLetter(d.single()), s.toInt())
 	}
 

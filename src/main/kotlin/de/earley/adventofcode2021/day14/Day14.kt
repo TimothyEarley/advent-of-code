@@ -8,11 +8,11 @@ fun main() = Day14.start()
 object Day14 : BaseSolution<Input, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): Input =
-		input.toList().split { it.isBlank() }.let { (poly, rules) ->
+		input.toList().split { it.isBlank() }.let { [poly, rules] ->
 			Input(
 				poly.single(),
 				rules.associate {
-					it.split(" -> ", limit = 2).let { (h, t) ->
+					it.split(" -> ", limit = 2).let { [h, t] ->
 						require(h.length == 2)
 						(h[0] to h[1]) to t.single()
 					}
@@ -30,7 +30,7 @@ object Day14 : BaseSolution<Input, Long, Long>() {
 
 		repeat(steps) {
 			val newState = mutableMapOf<Pair<Char, Char>, Long>()
-			pairCounts.forEach { (s, i) ->
+			pairCounts.forEach { [s, i] ->
 				for (p in newPairsAfterStep(s, data.rules)) {
 					newState.merge(p, i) { x, y -> x + y }
 				}

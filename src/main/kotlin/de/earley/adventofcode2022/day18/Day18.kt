@@ -8,7 +8,7 @@ fun main() = Day18.start()
 object Day18 : BaseSolution<Set<Point3>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): Set<Point3> = input.map {
-		it.split(",", limit = 3).map(String::toInt).let { (x, y, z) -> Point3(x, y, z) }
+		it.split(",", limit = 3).map(String::toInt).let { [x, y, z] -> Point3(x, y, z) }
 	}.toSet()
 
 	override fun partOne(data: Set<Point3>): Int = countExposedSurfaces(data)

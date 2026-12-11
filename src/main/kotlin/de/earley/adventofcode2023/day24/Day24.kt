@@ -23,7 +23,7 @@ class Day24(
 	private val searchRange = searchMin.toDouble()..searchMax.toDouble()
 
 	override fun parseInput(input: Sequence<String>): List<Hailstone> = input.mapToList { line ->
-		val (a, b) = line.split(" @ ")
+		val [a, b] = line.split(" @ ")
 		Hailstone(LongPoint3.parse(a), LongPoint3.parse(b))
 	}
 

@@ -16,7 +16,7 @@ object Day19 : BaseSolution<List<Day19.Blueprint>, Int, Int>() {
 		"Blueprint (\\d+): Each ore robot costs (\\d+) ore. Each clay robot costs (\\d+) ore. Each obsidian robot costs (\\d+) ore and (\\d+) clay. Each geode robot costs (\\d+) ore and (\\d+) obsidian.".toRegex()
 
 	override fun parseInput(input: Sequence<String>): List<Blueprint> = input.mapToList {
-		val (id, ore, clay, obsidianOre, obsidianClay, geodeOre, geodeObsidian) = regex.matchEntire(it)!!.destructured
+		val [id, ore, clay, obsidianOre, obsidianClay, geodeOre, geodeObsidian] = regex.matchEntire(it)!!.destructured
 		Blueprint(
 			id.toInt(),
 			Robot(needs = Resources(ore = ore.toInt()), provides = Resources(ore = 1)),

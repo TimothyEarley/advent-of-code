@@ -19,11 +19,11 @@ private typealias Update = List<Int>
 object Day5 : BaseSolution<Input, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): Input = input.toList()
-		.split { it.isBlank() }.let { (rules, updates) ->
+		.split { it.isBlank() }.let { [rules, updates] ->
 			Input(
 				rules = rules
 					.map {
-						it.split('|').map(String::toInt).let { (x, y) -> x to y }
+						it.split('|').map(String::toInt).let { [x, y] -> x to y }
 					}
 					.groupBy(Pair<Int, Int>::second, Pair<Int, Int>::first)
 					.mapValues { it.value.toSet() },

@@ -13,10 +13,10 @@ fun main() = Day21.start()
 object Day21 : BaseSolution<Map<String, Day21.Monkey>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): Map<String, Monkey> = input.map {
-		val (name, maths) = it.split(": ")
+		val [name, maths] = it.split(": ")
 		when (val n = maths.toLongOrNull()) {
 			null -> {
-				val (left, opSymbol, right) = maths.split(" ", limit = 3)
+				val [left, opSymbol, right] = maths.split(" ", limit = 3)
 				val op = when (opSymbol) {
 					"+" -> Op.Plus
 					"-" -> Op.Minus

@@ -8,7 +8,7 @@ fun main() = Day12.start()
 object Day12 : BaseSolution<List<Day12.Line>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): List<Line> = input.mapToList { line ->
-		val (states, groups) = line.split(" ", limit = 2)
+		val [states, groups] = line.split(" ", limit = 2)
 		Line(
 			states = states.map {
 				when (it) {

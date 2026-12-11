@@ -30,7 +30,7 @@ data class Point3(
 	}
 
 	companion object {
-		fun parse(s: String): Point3 = s.split(",", limit = 3).map(String::trim).map(String::toInt).let { (x, y, z) ->
+		fun parse(s: String): Point3 = s.split(",", limit = 3).map(String::trim).map(String::toInt).let { [x, y, z] ->
 			Point3(x, y, z)
 		}
 
@@ -59,7 +59,7 @@ data class LongPoint3(
 ) {
 	companion object {
 		fun parse(s: String): LongPoint3 =
-			s.split(",", limit = 3).map(String::trim).map(String::toLong).let { (x, y, z) ->
+			s.split(",", limit = 3).map(String::trim).map(String::toLong).let { [x, y, z] ->
 				LongPoint3(x, y, z)
 			}
 	}

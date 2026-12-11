@@ -14,7 +14,7 @@ object Day22 : BaseSolution<Day22.Input, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): Input = input.toList()
 		.split { it.isBlank() }
-		.let { (map, movement) ->
+		.let { [map, movement] ->
 
 			val grid = grid(map.maxOf(String::length), map.size) { point ->
 				val line = map[point.y]

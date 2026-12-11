@@ -11,7 +11,7 @@ object Day22 : BaseSolution<List<RebootStep>, Long, Long>() {
 		Regex("(on|off) x=(-?\\d+)\\.\\.(-?\\d+),y=(-?\\d+)\\.\\.(-?\\d+),z=(-?\\d+)\\.\\.(-?\\d+)")
 
 	override fun parseInput(input: Sequence<String>): List<RebootStep> = input.mapToList { line ->
-		val (on, xStart, xEnd, yStart, yEnd, zStart, zEnd) =
+		val [on, xStart, xEnd, yStart, yEnd, zStart, zEnd] =
 			lineRegex.matchEntire(line)!!.destructured
 
 		RebootStep(

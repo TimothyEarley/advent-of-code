@@ -10,7 +10,7 @@ fun main() = Day6.start()
 
 object Day6 : BaseSolution<List<Day6.Race>, Long, Long>() {
 
-	override fun parseInput(input: Sequence<String>): List<Race> = input.toList().let { (time, dist) ->
+	override fun parseInput(input: Sequence<String>): List<Race> = input.toList().let { [time, dist] ->
 		val times = time.removePrefix("Time:").trim().split(" +".toRegex()).map { it.toLong() }
 		val distances = dist.removePrefix("Distance:").trim().split(" +".toRegex()).map { it.toLong() }
 

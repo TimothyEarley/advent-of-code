@@ -25,7 +25,7 @@ object Day15 : BaseSolution<Day15.Input, Long, Long>() {
 	}
 
 	override fun parseInput(input: Sequence<String>): Input =
-		input.toList().split { it.isBlank() }.let { (grid, instructions) ->
+		input.toList().split { it.isBlank() }.let { [grid, instructions] ->
 			Input(grid.toGrid {
 				when (it) {
 					'#' -> Type.WALL

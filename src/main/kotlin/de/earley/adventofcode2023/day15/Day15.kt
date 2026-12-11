@@ -28,7 +28,7 @@ object Day15 : BaseSolution<List<String>, Long, Long>() {
 		val boxes = Array(256) { mutableListOf<Pair<Label, FocalLength>>() }
 
 		data.forEach { step ->
-			val (label, focal) = step.split('=', '-')
+			val [label, focal] = step.split('=', '-')
 			val eq = step.contains('=')
 			val box = hash(label)
 			when (eq) {

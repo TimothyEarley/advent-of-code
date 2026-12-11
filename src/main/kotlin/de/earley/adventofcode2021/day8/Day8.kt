@@ -8,7 +8,7 @@ object Day8 : BaseSolution<List<Reading>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<Reading> =
 		input.map {
-			val (signal, output) = it.split('|', limit = 2)
+			val [signal, output] = it.split('|', limit = 2)
 			Reading(parseDigits(signal), parseDigits(output))
 		}.toList()
 

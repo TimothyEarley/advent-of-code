@@ -12,7 +12,7 @@ fun main() = Day18.start()
 object Day18 : BaseSolution<List<Day18.Line>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): List<Line> = input.mapToList { line ->
-		val (a, b, c) = line.split(" ", limit = 3)
+		val [a, b, c] = line.split(" ", limit = 3)
 		Line(Direction.parseLetter(a.single()), b.toInt(), c)
 	}
 

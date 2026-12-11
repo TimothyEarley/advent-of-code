@@ -11,7 +11,7 @@ object Day16 : BaseSolution<Map<String, Day16.Valve>, Int, Int>() {
 
 	private val regex = "Valve (\\w+) has flow rate=(\\d+); tunnels? leads? to valves? ((?>\\w+,? ?)+)".toRegex()
 	override fun parseInput(input: Sequence<String>): Map<String, Valve> = input.mapToList {
-		val (name, rate, connections) = regex.matchEntire(it)?.destructured ?: error(
+		val [name, rate, connections] = regex.matchEntire(it)?.destructured ?: error(
 			it
 		)
 		Valve(name, rate.toInt(), connections.split(", "))

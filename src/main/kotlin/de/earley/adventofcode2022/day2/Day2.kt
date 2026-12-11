@@ -8,7 +8,7 @@ fun main() = Day2.start()
 object Day2 : BaseSolution<List<Day2.Round>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): List<Round> = input.mapToList {
-		it.split(" ").let { (a, b) ->
+		it.split(" ").let { [a, b] ->
 			val opponent = when (a) {
 				"A" -> Type.Rock
 				"B" -> Type.Paper

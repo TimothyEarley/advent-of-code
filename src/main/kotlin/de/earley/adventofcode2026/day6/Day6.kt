@@ -23,7 +23,7 @@ class Day6(
 ) : BaseSolution<List<Day6.Light>, Long, Point>() {
 
 	override fun parseInput(input: Sequence<String>): List<Light> = input.mapToList {
-		it.split("-", limit = 2).let { (id, connected) -> Light(id.toInt(), connected.split(',').map(String::toInt)) }
+		it.split("-", limit = 2).let { [id, connected] -> Light(id.toInt(), connected.split(',').map(String::toInt)) }
 	}
 
 	data class Light(val id: Int, val connectedTo: List<Int>)

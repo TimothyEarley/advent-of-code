@@ -14,7 +14,7 @@ object Day12 : BaseSolution<Map<Cave, List<Cave>>, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): Map<Cave, List<Cave>> =
 		input.flatMap {
-			val (from, to) = it.split('-', limit = 2).map(::Cave)
+			val [from, to] = it.split('-', limit = 2).map(::Cave)
 			listOf(
 				from to to,
 				to to from

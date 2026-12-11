@@ -11,7 +11,7 @@ private typealias ModuleName = String
 object Day20 : BaseSolution<List<Day20.Module>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): List<Module> = input.mapToList { line ->
-		val (l, r) = line.split(" -> ")
+		val [l, r] = line.split(" -> ")
 		val type = when {
 			l == "broadcaster" -> ModuleType.Broadcast
 			l.startsWith('%') -> ModuleType.FlipFlop

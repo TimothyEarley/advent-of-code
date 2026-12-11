@@ -8,7 +8,7 @@ fun main() = Day25.start()
 object Day25 : BaseSolution<Map<String, List<String>>, Long, Long>() {
 
 	override fun parseInput(input: Sequence<String>): Map<String, List<String>> = input.map {
-		val (a, b) = it.split(": ")
+		val [a, b] = it.split(": ")
 		a to b.split(" ")
 	}.toMap()
 

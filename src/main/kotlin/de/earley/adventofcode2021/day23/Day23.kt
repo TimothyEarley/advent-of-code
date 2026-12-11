@@ -9,7 +9,7 @@ fun main() = Day23.start()
 object Day23 : BaseSolution<State, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): State {
-		val (lineOne, lineTwo) = input.drop(2).take(2).mapToList {
+		val [lineOne, lineTwo] = input.drop(2).take(2).mapToList {
 			it.replace("#", "").replace(" ", "")
 		}
 

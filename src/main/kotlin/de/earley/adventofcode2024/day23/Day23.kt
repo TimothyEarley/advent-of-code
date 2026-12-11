@@ -12,7 +12,7 @@ object Day23 : BaseSolution<Set<Day23.Connection>, Long, String>() {
 	)
 
 	override fun parseInput(input: Sequence<String>): Set<Connection> = input.mapToList {
-		it.split('-', limit = 2).let { (from, to) -> Connection(from, to) }
+		it.split('-', limit = 2).let { [from, to] -> Connection(from, to) }
 	}.toSet()
 
 	override fun partOne(data: Set<Connection>): Long {

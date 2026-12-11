@@ -13,9 +13,9 @@ fun main() = Day17.start()
 object Day17 : BaseSolution<TargetArea, Int, Int>() {
 
 	override fun parseInput(input: Sequence<String>): TargetArea =
-		input.single().removePrefix("target area: ").split(", ").let { (x, y) ->
-			val (lowerX, higherX) = x.removePrefix("x=").split("..").map(String::toInt)
-			val (lowerY, higherY) = y.removePrefix("y=").split("..").map(String::toInt)
+		input.single().removePrefix("target area: ").split(", ").let { [x, y] ->
+			val [lowerX, higherX] = x.removePrefix("x=").split("..").map(String::toInt)
+			val [lowerY, higherY] = y.removePrefix("y=").split("..").map(String::toInt)
 			TargetArea(
 				Point(minOf(lowerX, higherX), maxOf(lowerY, higherY)),
 				Point(maxOf(lowerX, higherX), minOf(lowerY, higherY))
